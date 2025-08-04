@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Browse your music library on MusicVerse.">
+    <meta name="keywords" content="MusicVerse, library, music platform">
+    <meta name="author" content="MusicVerse Team">
+    <title>Library - MusicVerse</title>
+    <link rel="icon" href="photo/logo.png" type="image/png">
+    <link rel="stylesheet" href="library.css">
+    <link rel="icon" href="favicon.ico" type="image/x-icon">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <header class="navbar" role="banner">
+        <div class="logo">MusicVerse</div>
+        <nav role="navigation" aria-label="Main navigation">
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="library.html" class="active">Library</a></li>
+                <li><a href="about.html">About</a></li>
+            </ul>
+        </nav>
+        <div class="hamburger" aria-label="Toggle menu" role="button" tabindex="0">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </header>
+
+    <main>
+        <section class="library" aria-labelledby="library-heading">
+            <div class="search-bar">
+                <input type="text" id="search-bar" placeholder="Search albums or artists..."
+                    aria-label="Search albums or artists">
+            </div>
+            <div class="music-grid">
+                <div class="music-card" data-href="song-details.html?album=divide" data-title="Divide"
+                    data-artist="Ed Sheeran" data-audio="audio/ed_shape_of_you.mp3">
+                    <img src="photo/Ed_Sheeran.jpg" alt="Divide Album Art" loading="lazy">
+                    <div class="music-info">
+                        <h3>Divide</h3>
+                        <p>Ed Sheeran</p>
+                        <span>Pop Artist • 3 Tracks</span>
+                    </div>
+                    <div class="dropdown">
+                        <button class="dropbtn" aria-label="More options">⋮</button>
+                        <div class="dropdown-content">
+                            <a href="#" class="play-now">Play Now</a>
+                            <a href="#" class="add-to-queue">Add to Queue</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="music-card" data-href="song-details.html?album=evermore" data-title="Romance Rewind"
+                    data-artist="Various Artists"
+                    data-audio="audio/Gopiya-Aani-Jaani-Hai-Radha-Kaise-Na-Jale-Hindi-Song-1.mp3">
+                    <img src="photo/bollywod.jpg" alt="Romance Rewind Album Art" loading="lazy">
+                    <div class="music-info">
+                        <h3>Romance Rewind</h3>
+                        <p>Various Artists</p>
+                        <span>Bollywood • 3 Tracks</span>
+                    </div>
+                    <div class="dropdown">
+                        <button class="dropbtn" aria-label="More options">⋮</button>
+                        <div class="dropdown-content">
+                            <a href="#" class="play-now">Play Now</a>
+                            <a href="#" class="add-to-queue">Add to Queue</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="music-card" data-href="song-details.html?album=global" data-title="Global Grooves"
+                    data-artist="Various Artists" data-audio="audio/ed_shape_of_you.mp3">
+                    <img src="photo/bollywood-hollyqoos.jpg" alt="Global Grooves Album Art" loading="lazy">
+                    <div class="music-info">
+                        <h3>Global Grooves</h3>
+                        <p>Various Artists</p>
+                        <span>Bollywood + Hollywood Mix • 3 Tracks</span>
+                    </div>
+                    <div class="dropdown">
+                        <button class="dropbtn" aria-label="More options">⋮</button>
+                        <div class="dropdown-content">
+                            <a href="#" class="play-now">Play Now</a>
+                            <a href="#" class="add-to-queue">Add to Queue</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div class="audio-player" id="audio-player-popup">
+        <div class="player-content">
+            <button id="close-player" aria-label="Close player">×</button>
+            <div class="player-info">
+                <div id="current-song-title">No Song Playing</div>
+                <div id="current-song-artist"></div>
+            </div>
+            <div class="player-controls">
+                <button id="prev-song" aria-label="Previous song">⏮</button>
+                <button id="play-pause" aria-label="Play or pause">▶</button>
+                <button id="next-song" aria-label="Next song">⏭</button>
+                <button id="volume-control" aria-label="Volume control">🔊</button>
+            </div>
+            <div class="player-progress">
+                <span id="current-time">0:00</span>
+                <input type="range" id="progress-bar" min="0" max="100" value="0" aria-label="Progress bar">
+                <span id="duration">0:00</span>
+            </div>
+            <input type="range" id="volume-bar" min="0" max="1" step="0.01" value="1" aria-label="Volume bar">
+            <div class="queue-list" id="queue-list">
+                <h4>Queue</h4>
+                <p>No songs in queue</p>
+            </div>
+            <div class="loading-spinner" id="loading-spinner"></div>
+        </div>
+    </div>
+
+    <div id="queue-popup"></div>
+    <div id="fallback-circle"></div>
+    <canvas id="bgCanvas"></canvas>
+
+    <audio id="audio-player" preload="metadata">
+        <source src="" type="audio/mpeg">
+        Your browser does not support the audio element.
+    </audio>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="library.js"></script>
+</body>
+
+</html>

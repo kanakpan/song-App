@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MusicVerse - Song Details</title>
+    <link rel="icon" href="photo/logo.png" type="image/png">
+    <link rel="stylesheet" href="library.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap"
+        rel="stylesheet">
+    <script src="js/three.min.js"></script>
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="logo">MusicVerse</div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="library.html" class="active">Library</a></li>
+            <li><a href="about.html">About</a></li>
+        </ul>
+        <div class="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+
+    </nav>
+
+    <section class="album-details">
+        <div class="album-header">
+            <div class="album-image">
+                <img src="photo/placeholder.jpg" alt="Album Art" id="album-image">
+            </div>
+            <div class="album-info">
+                <h1 id="album-title">Album Title</h1>
+                <p id="artist-name">Artist Name</p>
+                <p class="album-meta" id="album-meta">Pop Artist • 10 Tracks • Released December 2020</p>
+                <div class="album-actions">
+                    <a href="#" class="action-button play-all">Play All</a>
+                    <a href="#" class="action-button follow">Follow</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="song-list">
+            <h2>Tracks</h2>
+            <div id="track-list" class="track-list"></div>
+            <div id="no-tracks-message"
+                style="display: none; text-align: center; color: var(--text-color); font-size: 18px; margin-top: 20px;">
+                No tracks found for this album.
+            </div>
+        </div>
+    </section>
+
+    <div class="audio-player" id="audio-player-popup">
+        <button id="close-player">×</button>
+        <div class="player-content">
+            <div class="player-info">
+                <h3 id="current-song-title">No Song Playing</h3>
+                <p id="current-song-artist"></p>
+            </div>
+            <div class="player-controls">
+                <button id="prev-song">⏮</button>
+                <button id="play-pause">▶</button>
+                <button id="next-song">⏭</button>
+                <button id="volume-control">🔊</button>
+            </div>
+            <div class="player-progress">
+                <span id="current-time">0:00</span>
+                <input type="range" id="progress-bar" min="0" max="100" value="0">
+                <span id="duration">0:00</span>
+            </div>
+            <input type="range" id="volume-bar" min="0" max="1" step="0.01" value="1">
+            <div class="queue-list" id="queue-list">
+                <h4>Queue</h4>
+                <p>No songs in queue</p>
+            </div>
+            <div class="loading-spinner" id="loading-spinner"></div>
+        </div>
+    </div>
+
+    <div id="queue-popup"></div>
+
+    <audio id="audio-player" preload="auto">
+        Your browser does not support the audio element.
+    </audio>
+
+    <script src="library.js"></script>
+</body>
+
+</html>
